@@ -7,7 +7,7 @@ namespace Squire.NumTic.Benchmark;
 ///   Benchmarks for token management operations including enumeration and collection operations.
 /// </summary>
 ///
-[SimpleJob(RuntimeMoniker.Net90)]
+[SimpleJob(RuntimeMoniker.Net11_0)]
 [MemoryDiagnoser]
 [CategoriesColumn]
 public class TokenManagementBenchmarks

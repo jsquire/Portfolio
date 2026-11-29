@@ -1,3 +1,4 @@
+using System.Globalization;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Jobs;
 
@@ -7,7 +8,7 @@ namespace Squire.NumTic.Benchmark;
 ///   Benchmark comparing the current FormatToken implementation against the previous switch statement approach.
 /// </summary>
 ///
-[SimpleJob(RuntimeMoniker.Net90)]
+[SimpleJob(RuntimeMoniker.Net11_0)]
 [MemoryDiagnoser]
 [CategoriesColumn]
 public class TokenFormattingBenchmarks
@@ -68,7 +69,7 @@ public class TokenFormattingBenchmarks
         {
             < 10 => new string((Span<char>)stackalloc char[3] { ' ', (char)('0' + token), ' ' }),
             < 100 => new string((Span<char>)stackalloc char[3] { ' ', (char)('0' + token / 10), (char)('0' + token % 10) }),
-            _ => token.ToString()
+            _ => token.ToString(CultureInfo.InvariantCulture)
         };
 
     /// <summary>
@@ -85,7 +86,7 @@ public class TokenFormattingBenchmarks
         {
             < 10 => $" {token} ",
             < 100 => $" {token}",
-            _ => token.ToString()
+            _ => token.ToString(CultureInfo.InvariantCulture)
         };
     }
 }

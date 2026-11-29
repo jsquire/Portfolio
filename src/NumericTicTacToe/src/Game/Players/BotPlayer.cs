@@ -31,7 +31,7 @@ public class BotPlayer : IPlayer
     private readonly BotPlayerOptions Options;
 
     /// <summary>The maximum number of moves to look ahead when calculating the best move.</summary>
-    private int _maxLookAhead = default;
+    private int _maxLookAhead;
 
     /// <summary>
     ///   Initializes a new instance of the <see cref="ConsolePlayer"/> class.
@@ -132,7 +132,7 @@ public class BotPlayer : IPlayer
     /// <returns>The move that was made by the user.</returns>
     /// <exception cref="OperationCanceledException">Thrown when the operation is canceled.</exception>
     ///
-    private async Task<Move?> CalculateMoveAsync(GameState gameState,
+    private static async Task<Move?> CalculateMoveAsync(GameState gameState,
                                                  int currentDepth,
                                                  int maxLookAhead,
                                                  CancellationToken cancellationToken = default)

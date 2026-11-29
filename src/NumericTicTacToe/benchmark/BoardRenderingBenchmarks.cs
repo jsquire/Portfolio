@@ -1,4 +1,5 @@
 using System.Buffers;
+using System.Globalization;
 using System.Text;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Jobs;
@@ -9,7 +10,7 @@ namespace Squire.NumTic.Benchmark;
 ///   Benchmarks comparing different board rendering approaches for performance analysis.
 /// </summary>
 ///
-[SimpleJob(RuntimeMoniker.Net90)]
+[SimpleJob(RuntimeMoniker.Net11_0)]
 [MemoryDiagnoser]
 [CategoriesColumn]
 public class BoardRenderingBenchmarks
@@ -88,7 +89,7 @@ public class BoardRenderingBenchmarks
                     : FormatToken(token);
             }
 
-            result = string.Format(_formatMask, _formattedTokens);
+            result = string.Format(CultureInfo.InvariantCulture, _formatMask, _formattedTokens);
         }
 
         return result;
@@ -237,7 +238,7 @@ public class BoardRenderingBenchmarks
     ///
     /// <returns>The interpolated board string.</returns>
     ///
-    private string BuildInterpolatedBoard(int tokensPerRow, ReadOnlySpan<byte> board)
+    private static string BuildInterpolatedBoard(int tokensPerRow, ReadOnlySpan<byte> board)
     {
         var result = string.Empty;
 
@@ -318,7 +319,7 @@ public class BoardRenderingBenchmarks
                     if (cellRow == tokenCenterRow)
                     {
                         buffer[position++] = '{';
-                        var indexStr = placeholderIndex.ToString();
+                        var indexStr = placeholderIndex.ToString(CultureInfo.InvariantCulture);
                         for (int i = 0; i < indexStr.Length; i++)
                         {
                             buffer[position++] = indexStr[i];

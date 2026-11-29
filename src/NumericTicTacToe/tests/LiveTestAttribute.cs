@@ -27,7 +27,7 @@ namespace Squire.NumTic.Tests;
 /// </remarks>
 ///
 [AttributeUsage(AttributeTargets.Method, AllowMultiple = false, Inherited = false)]
-internal class LiveTestAttribute : TestAttribute, IApplyToTest
+internal sealed class LiveTestAttribute : TestAttribute, IApplyToTest
 {
     /// <summary>The reason to report when the test is skipped during a run.</summary>
     private const string Reason = "Test that requires live network resources. Must be run explicitly or by enabling `RunLiveTestsByDefault` in the settings.";

@@ -20,12 +20,40 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <NoWarn></NoWarn>
     <SignAssembly>false</SignAssembly>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <!-- Analyzers -->
+  <PropertyGroup>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>10.0-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+    <NoWarn>
+      $(NoWarn);
+      CA2208;     <!-- CA2208: paramName must be a parameter name, not a property access. Too restrictive. -->
+    </NoWarn>
+    <WarningsNotAsErrors>
+      $(WarningsNotAsErrors);
+      NU1900;     <!-- Package with a known vulnerability (any severity). Upstream issue, not our code. Redundant with NU1901-NU1904, which provide the specific severity. -->
+      NU1901;     <!-- Low severity vulnerability in a dependency. Visible, not blocking. -->
+      NU1902;     <!-- Moderate severity vulnerability in a dependency. Visible, not blocking. -->
+      NU1903;     <!-- High severity vulnerability in a dependency. Visible locally, fails CI. -->
+      NU1904;     <!-- Critical severity vulnerability in a dependency. Visible locally, fails CI. -->
+    </WarningsNotAsErrors>
+    <WarningsAsErrors Condition="'$(GITHUB_ACTIONS)' == 'true'">
+      $(WarningsAsErrors);
+      NU1903;     <!-- High severity: blocks CI. -->
+      NU1904;     <!-- Critical severity: blocks CI. -->
+    </WarningsAsErrors>
   </PropertyGroup>
 
   <!-- Custom Properties -->
   <PropertyGroup>
-    <CommonTargetFramework>net10.0</CommonTargetFramework>
+    <CommonTargetFramework>net11.0</CommonTargetFramework>
   </PropertyGroup>
 </Project>

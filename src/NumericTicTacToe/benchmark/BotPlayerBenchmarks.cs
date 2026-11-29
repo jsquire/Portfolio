@@ -10,7 +10,7 @@ namespace Squire.NumTic.Benchmark;
 ///   Benchmarks for BotPlayer AI operations including move selection and concurrent evaluation patterns.
 /// </summary>
 ///
-[SimpleJob(RuntimeMoniker.Net90)]
+[SimpleJob(RuntimeMoniker.Net11_0)]
 [MemoryDiagnoser]
 [CategoriesColumn]
 public class BotPlayerBenchmarks

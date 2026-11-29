@@ -285,7 +285,7 @@ public class OpenAIPlayerLiveTests
         var authScope = TestEnvironment.AzureOpenAIAuthorizationScope ?? throw new InvalidOperationException("Azure OpenAI authorization scope is not configured in the test environment.");
         var policy = new BearerTokenPolicy(credential, authScope);
 
-        var options = new OpenAIClientOptions
+        var options = new ResponsesClientOptions
         {
             Endpoint = endpoint
         };

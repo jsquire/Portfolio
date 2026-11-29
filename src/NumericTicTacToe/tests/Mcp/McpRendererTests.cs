@@ -1,4 +1,6 @@
+using System.Globalization;
 using NUnit.Framework;
+using Squire.NumTic.Mcp;
 
 namespace Squire.NumTic.Tests;
 
@@ -449,7 +451,7 @@ public class McpRendererTests
 
         for (var index = 1; index <= 9; ++index)
         {
-            Assert.That(result, Does.Contain(index.ToString()));
+            Assert.That(result, Does.Contain(index.ToString(CultureInfo.InvariantCulture)));
         }
     }
 
@@ -504,6 +506,6 @@ public class McpRendererTests
         var renderer = new McpRenderer(gameState);
         var result = renderer.RenderBoard(gameState);
 
-        Assert.That(result, Does.Contain(token.ToString()));
+        Assert.That(result, Does.Contain(token.ToString(CultureInfo.InvariantCulture)));
     }
 }

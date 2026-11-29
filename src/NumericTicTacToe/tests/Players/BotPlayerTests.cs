@@ -299,7 +299,7 @@ public class BotPlayerTests
     /// </summary>
     ///
     [Test]
-    public void PruningRespectsCancellation()
+    public async Task PruningRespectsCancellation()
     {
         var mockGameInterface = Substitute.For<IGameInterface>();
         var gameState = GameState.CreateDefault();
@@ -310,7 +310,7 @@ public class BotPlayerTests
 
         // Pruning should not interfere with cancellation handling.
 
-        Assert.ThatAsync(async () => await player.PlayTurnAsync(gameState, cts.Token),
+        await Assert.ThatAsync(async () => await player.PlayTurnAsync(gameState, cts.Token),
             Throws.InstanceOf<OperationCanceledException>(),
             "Pruning should respect cancellation tokens");
     }

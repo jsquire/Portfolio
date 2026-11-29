@@ -212,7 +212,7 @@ public class ConsoleGameInterface : IGameInterface
     ///
     /// <returns>An <see cref="IRenderable"/> containing the game information.</returns>
     ///
-    private static IRenderable CreateMainLayout(GameState gameState,
+    private static Rows CreateMainLayout(GameState gameState,
                                                 CompositeFormat boardFormatMask,
                                                 IRenderable positionGuideContent,
                                                 string[] formattedTokenLookup) =>
@@ -233,7 +233,7 @@ public class ConsoleGameInterface : IGameInterface
     ///
     /// <returns>The <see cref="Panel" /> that contains the game header.</returns>
     ///
-    private static IRenderable CreateHeaderContent()
+    private static Panel CreateHeaderContent()
     {
         var headerContent = new Markup(
             $"[bold {MarkupColor.HeaderText}]NUMERIC TIC-TAC-TOE[/]")
@@ -257,7 +257,7 @@ public class ConsoleGameInterface : IGameInterface
     ///
     /// <returns>The <see cref="IRenderable" /> that contains the game board.</returns>
     ///
-    private static IRenderable CreateGameContent(GameState gameState,
+    private static Align CreateGameContent(GameState gameState,
                                                  CompositeFormat boardFormatMask,
                                                  string[] formattedTokenLookup) =>
         new Align(
@@ -278,7 +278,7 @@ public class ConsoleGameInterface : IGameInterface
     ///
     /// <returns>The <see cref="IRenderable" /> that contains the position guide.</returns>
     ///
-    private static IRenderable CreatePositionGuidePanel(IRenderable positionGuideContent) =>
+    private static Align CreatePositionGuidePanel(IRenderable positionGuideContent) =>
         new Align(
             new Panel(positionGuideContent)
             {
@@ -301,7 +301,7 @@ public class ConsoleGameInterface : IGameInterface
     ///
     /// <returns>A table representing the game board.</returns>
     ///
-    private static IRenderable CreateGameBoard(GameState gameState,
+    private static Padder CreateGameBoard(GameState gameState,
                                                CompositeFormat boardFormatMask,
                                                string[] formattedTokenLookup)
     {
@@ -336,7 +336,7 @@ public class ConsoleGameInterface : IGameInterface
     ///
     /// <returns>The <see cref="IRenderable" /> that contains player information.</returns>
     ///
-    private static IRenderable CreatePlayerInformationContent(GameState gameState)
+    private static Align CreatePlayerInformationContent(GameState gameState)
     {
         var grid = new Grid()
             .AddColumn()
@@ -344,14 +344,18 @@ public class ConsoleGameInterface : IGameInterface
 
         // Odd player information.
 
-        var oddMarker = gameState.CurrentTurn == PlayerToken.Odd ? $"[{MarkupColor.CurrentPlayerMarker}]>[/] [bold {MarkupColor.CurrentPlayerMarker}]" : "  []";
-        var oddLabel = $"{oddMarker}Odd Player:[/]";
+        var oddLabel = gameState.CurrentTurn == PlayerToken.Odd
+            ? $"[{MarkupColor.CurrentPlayerMarker}]>[/] [bold {MarkupColor.CurrentPlayerMarker}]Odd Player:[/]"
+            : "  Odd Player:";
+
         var oddValues = $"[{MarkupColor.PlayerValue}]{FormatPlayerTokens(gameState.GetPlayerTokens(PlayerToken.Odd))}[/]";
 
         // Even player information.
 
-        var evenMarker = gameState.CurrentTurn == PlayerToken.Even ? $"[{MarkupColor.CurrentPlayerMarker}]>[/] [bold {MarkupColor.CurrentPlayerMarker}]" : "  []";
-        var evenLabel = $"{evenMarker}Even Player:[/]";
+        var evenLabel = gameState.CurrentTurn == PlayerToken.Even
+            ? $"[{MarkupColor.CurrentPlayerMarker}]>[/] [bold {MarkupColor.CurrentPlayerMarker}]Even Player:[/]"
+            : "  Even Player:";
+
         var evenValues = $"[{MarkupColor.PlayerValue}]{FormatPlayerTokens(gameState.GetPlayerTokens(PlayerToken.Even))}[/]";
 
         grid.AddRow(oddLabel, oddValues);

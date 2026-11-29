@@ -24,7 +24,7 @@ NumericTicTacToe.sln
 - `Console`, `AI`, `Mcp` each depend only on `Game`
 - `Tests` references all projects
 - Central package management via `Directory.Packages.props`
-- Shared build configuration via `Directory.Build.props` (`net10.0`, nullable, implicit usings)
+- Shared build configuration via `Directory.Build.props` (`net11.0`, nullable, implicit usings)
 
 ## Key Domain Types
 

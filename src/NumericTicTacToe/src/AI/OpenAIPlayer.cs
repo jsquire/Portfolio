@@ -50,7 +50,7 @@ public class OpenAIPlayer : IPlayer
     private readonly List<ResponseItem> ConversationHistory = new();
 
     /// <summary>The maximum moves made by the model since the last random move.</summary>
-    private int _movesSinceLastRandom = 0;
+    private int _movesSinceLastRandom;
 
     /// <summary>
     ///   Initializes a new instance of the <see cref="ConsolePlayer"/> class.
@@ -308,7 +308,7 @@ public class OpenAIPlayer : IPlayer
             RANDOMIZATION: Never randomize. Always play your best calculated move and set 'random' to false.
             """,
 
-            _ => throw new ArgumentOutOfRangeException(nameof(Options.Difficulty))
+            _ => throw new ArgumentOutOfRangeException(nameof(options.Difficulty), $"Invalid difficulty: {options.Difficulty}")
         };
 
         return $$"""

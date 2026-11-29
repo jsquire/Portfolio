@@ -7,7 +7,7 @@ namespace Squire.NumTic.Benchmark;
 ///   Benchmarks for GameState operations including copying, mutation, and winner detection.
 /// </summary>
 ///
-[SimpleJob(RuntimeMoniker.Net90)]
+[SimpleJob(RuntimeMoniker.Net11_0)]
 [MemoryDiagnoser]
 [CategoriesColumn]
 public class GameStateBenchmarks
@@ -142,7 +142,7 @@ public class GameStateBenchmarks
     ///
     [Benchmark]
     [BenchmarkCategory("WinnerDetection")]
-    public PlayerToken? ScanForWinner_HasWinner()
+    public static PlayerToken? ScanForWinner_HasWinner()
     {
         // Create a winning state.
 

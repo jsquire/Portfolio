@@ -1,0 +1,9 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+  <PropertyGroup>
+    <NoWarn>
+      $(NoWarn);
+      CA1707;     <!-- CA1707: BenchmarkDotNet uses underscores in method names as a convention. -->
+    </NoWarn>
+  </PropertyGroup>
+</Project>

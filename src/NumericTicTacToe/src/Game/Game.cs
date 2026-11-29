@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using Squire.NumTic.Contracts;
 
 namespace Squire.NumTic;
@@ -11,7 +12,7 @@ namespace Squire.NumTic;
 public class Game
 {
     /// <summary>The players in the game.</summary>
-    private readonly IReadOnlyDictionary<PlayerToken, IPlayer> Players;
+    private readonly ReadOnlyDictionary<PlayerToken, IPlayer> Players;
 
     /// <summary>The renderer used to display the game state.</summary>
     private readonly IGameInterface Interface;
@@ -58,11 +59,11 @@ public class Game
         _state = state;
         Interface = gameInterface;
 
-        Players = new Dictionary<PlayerToken, IPlayer>(2)
+        Players = new ReadOnlyDictionary<PlayerToken, IPlayer>(new Dictionary<PlayerToken, IPlayer>(2)
         {
             { PlayerToken.Odd, oddPlayer },
             { PlayerToken.Even, evenPlayer }
-        };
+        });
     }
 
 

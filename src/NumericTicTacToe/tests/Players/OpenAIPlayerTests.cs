@@ -409,7 +409,7 @@ public class OpenAIPlayerTests
                     {
                         var contentProp = userMessage.GetType().GetProperty("Content");
                         var content = contentProp?.GetValue(userMessage) as IReadOnlyList<ResponseContentPart>;
-                        var text = content?.FirstOrDefault()?.Text;
+                        var text = content is { Count: > 0 } ? content[0].Text : null;
 
                         if (text != null)
                         {

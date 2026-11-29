@@ -428,7 +428,7 @@ public class NumericTicTacToeGameToolsTests
 
         // Get the game rules explanation.
 
-        var result = await tools.ExplainGameRulesAsync();
+        var result = await NumericTicTacToeGameTools.ExplainGameRulesAsync();
 
         // Verify key sections are present in the rules content.
 
@@ -451,7 +451,7 @@ public class NumericTicTacToeGameToolsTests
 
         // Get the list of all available commands.
 
-        var result = await tools.ListCommands();
+        var result = await NumericTicTacToeGameTools.ListCommands();
 
         // Verify all tool names are present in the output.
 

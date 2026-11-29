@@ -1,4 +1,6 @@
 using System.Buffers;
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.Text;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Jobs;
@@ -9,7 +11,7 @@ namespace Squire.NumTic.Benchmark;
 ///   Focused benchmark comparing string.Format vs alternative approaches for board template patterns.
 /// </summary>
 ///
-[SimpleJob(RuntimeMoniker.Net90)]
+[SimpleJob(RuntimeMoniker.Net11_0)]
 [MemoryDiagnoser]
 [CategoriesColumn]
 public class BoardBuildingBenchmarks
@@ -46,8 +48,9 @@ public class BoardBuildingBenchmarks
     /// <returns>The formatted board string.</returns>
     ///
     [Benchmark(Baseline = true)]
+    [SuppressMessage("Performance", "CA1863", Justification = "Intentionally benchmarks string.Format performance.")]
     public string StringFormat() =>
-       string.Format(BoardTemplate, _tokenObjects);
+       string.Format(CultureInfo.InvariantCulture, BoardTemplate, _tokenObjects);
 
     /// <summary>
     ///   Benchmarks string.Format with individual string parameters.
@@ -56,8 +59,9 @@ public class BoardBuildingBenchmarks
     /// <returns>The formatted board string.</returns>
     ///
     [Benchmark]
+    [SuppressMessage("Performance", "CA1863", Justification = "Intentionally benchmarks string.Format performance.")]
     public string StringFormatWithStrings() =>
-        string.Format(BoardTemplate,
+        string.Format(CultureInfo.InvariantCulture, BoardTemplate,
             _tokens[0], _tokens[1], _tokens[2],
             _tokens[3], _tokens[4], _tokens[5],
             _tokens[6], _tokens[7], _tokens[8]);

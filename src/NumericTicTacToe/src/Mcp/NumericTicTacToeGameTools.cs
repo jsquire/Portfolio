@@ -278,6 +278,57 @@ public class NumericTicTacToeGameTools
     }
 
     /// <summary>
+    ///   Caches game state with associated metadata for retrieval by game.
+    /// </summary>
+    ///
+    /// <param name="gameId">The unique identifier for the game session.</param>
+    /// <param name="gameState">The game state to cache.</param>
+    /// <param name="humanPlayerType">The human player token type.</param>
+    /// <param name="botDifficulty">The difficulty level of the bot player.</param>
+    ///
+    private void CacheGameState(string gameId,
+                                GameState gameState,
+                                PlayerToken humanPlayerType,
+                                Difficulty botDifficulty)
+    {
+        ArgumentNullException.ThrowIfNull(gameState, nameof(gameState));
+
+        var cacheData = (gameState, humanPlayerType, botDifficulty);
+        Cache.Set(CreateCacheKey(gameId), cacheData, DefaultCacheEntryOptions);
+    }
+
+    /// <summary>
+    ///   Retrieves cached game state and metadata by game, if present.
+    /// </summary>
+    ///
+    /// <param name="gameId">The unique identifier for the game session.</param>
+    /// <param name="state">The cached game state, human player type, and bot difficulty, if found; otherwise, <c>null</c>.</param>
+    ///
+    /// <returns><c>true</c> if a game with <paramref name="gameId" /> was found in the cache; otherwise, <c>false</c>.</returns>
+    ///
+    private bool TryGetCachedGameState(string gameId,
+                                       [NotNullWhen(true)] out (GameState GameState, PlayerToken HumanPlayerType, Difficulty botDifficulty)? state)
+    {
+       var isCached = Cache.TryGetValue(CreateCacheKey(gameId), out var cached);
+
+       state = cached switch
+       {
+           null => null,
+           _ => ((GameState, PlayerToken, Difficulty))cached
+        };
+
+       return isCached;
+    }
+
+    /// <summary>
+    ///   Removes cached game state for the specified game.
+    /// </summary>
+    ///
+    /// <param name="gameId">The unique identifier for the game session.</param>
+    ///
+    private void RemoveCachedGameState(string gameId) => Cache.Remove(CreateCacheKey(gameId));
+
+    /// <summary>
     ///   Explains the rules of Numeric Tic-Tac-Toe.
     /// </summary>
     ///
@@ -287,7 +338,7 @@ public class NumericTicTacToeGameTools
     ///
     [McpServerTool(Name = "explain_game_rules")]
     [Description("Explains the rules of Numeric Tic-Tac-Toe and provides examples of common game commands.")]
-    public Task<string> ExplainGameRulesAsync(CancellationToken cancellationToken = default)
+    public static Task<string> ExplainGameRulesAsync(CancellationToken cancellationToken = default)
     {
         const string rules = """
             # Numeric Tic-Tac-Toe Rules
@@ -345,7 +396,7 @@ public class NumericTicTacToeGameTools
     ///
     [McpServerTool(Name = "list_commands")]
     [Description("Returns detailed information about all available tools and their usage. Provides comprehensive help for all Numeric Tic-Tac-Toe MCP tools.")]
-    public Task<string> ListCommands()
+    public static Task<string> ListCommands()
     {
         var helpText = """
             # Numeric Tic-Tac-Toe MCP Tools
@@ -385,57 +436,6 @@ public class NumericTicTacToeGameTools
 
         return Task.FromResult(helpText);
     }
-
-    /// <summary>
-    ///   Caches game state with associated metadata for retrieval by game.
-    /// </summary>
-    ///
-    /// <param name="gameId">The unique identifier for the game session.</param>
-    /// <param name="gameState">The game state to cache.</param>
-    /// <param name="humanPlayerType">The human player token type.</param>
-    /// <param name="botDifficulty">The difficulty level of the bot player.</param>
-    ///
-    private void CacheGameState(string gameId,
-                                GameState gameState,
-                                PlayerToken humanPlayerType,
-                                Difficulty botDifficulty)
-    {
-        ArgumentNullException.ThrowIfNull(gameState, nameof(gameState));
-
-        var cacheData = (gameState, humanPlayerType, botDifficulty);
-        Cache.Set(CreateCacheKey(gameId), cacheData, DefaultCacheEntryOptions);
-    }
-
-    /// <summary>
-    ///   Retrieves cached game state and metadata by game, if present.
-    /// </summary>
-    ///
-    /// <param name="gameId">The unique identifier for the game session.</param>
-    /// <param name="state">The cached game state, human player type, and bot difficulty, if found; otherwise, <c>null</c>.</param>
-    ///
-    /// <returns><c>true</c> if a game with <paramref name="gameId" /> was found in the cache; otherwise, <c>false</c>.</returns>
-    ///
-    private bool TryGetCachedGameState(string gameId,
-                                       [NotNullWhen(true)] out (GameState GameState, PlayerToken HumanPlayerType, Difficulty botDifficulty)? state)
-    {
-       var isCached = Cache.TryGetValue(CreateCacheKey(gameId), out var cached);
-
-       state = cached switch
-       {
-           null => null,
-           _ => ((GameState, PlayerToken, Difficulty))cached
-        };
-
-       return isCached;
-    }
-
-    /// <summary>
-    ///   Removes cached game state for the specified game.
-    /// </summary>
-    ///
-    /// <param name="gameId">The unique identifier for the game session.</param>
-    ///
-    private void RemoveCachedGameState(string gameId) => Cache.Remove(CreateCacheKey(gameId));
 
     /// <summary>
     ///   Creates a cache key for the specified game.

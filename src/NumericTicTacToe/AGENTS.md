@@ -30,7 +30,7 @@ dotnet test NumericTicTacToe.sln
 
 ## Key Conventions
 
-- Target: The latest long term support version of .NET, `LangVersion` latest, nullable enabled, central package management
+- Target: The latest version of .NET, `LangVersion` latest, nullable enabled, central package management
 - Architecture: constructor injection, interface-based abstractions, async I/O with `CancellationToken`
 - Clean separation between game logic (`src/Game/`) and UI concerns (`src/Console/`, `src/Mcp/`)
 

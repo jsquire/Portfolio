@@ -7,7 +7,7 @@ description: C# code standards including naming, formatting, member organization
 
 ## Language & Framework
 
-- **Target Framework**: Latest available long-term support version of .NET (e.g., .NET 10 or later)
+- **Target Framework**: Latest version of .NET
 - **Language Version**: Latest C# features including records, pattern matching, nullable reference types
 - **Nullable Context**: Enabled throughout
 - **var Usage**: Always prefer `var`
@@ -17,6 +17,7 @@ description: C# code standards including naming, formatting, member organization
 - 4-space indentation, Allman brace style, LF line endings, UTF-8 encoding
 - Omit final newlines in files
 - Within a method body, separate logical steps with single blank lines and keep tightly-coupled statements (a declaration and the statement that consumes it, a two-line swap) together; set control-flow blocks off with blank lines and precede a trailing `return` with one. This is a readability judgment, not a mechanical one-blank-per-statement rule.
+- Match the file's existing formatting conventions. When adding to a list, follow the list's format. When modifying a section, follow the section's style. Local consistency over personal preference.
 
 ## Naming
 
@@ -37,7 +38,7 @@ description: C# code standards including naming, formatting, member organization
 
 Order within a class: **Constants → Fields → Events → Properties → Constructors → Methods → Nested Types**
 
-Within each section, order by visibility **most-visible-first**: **public → internal → protected → private**
+Order by visibility: **fields private → public**, **members (properties, constructors, methods) public → private**
 
 Static vs instance rules:
 - Constants, fields, properties: static members before instance members
@@ -47,16 +48,16 @@ Static vs instance rules:
 ```csharp
 public class ExampleClass
 {
-    // Constants (static first, by visibility)
-    public const string Version = "1.0";
+    // Constants (private → public)
     private const int DefaultValue = 10;
+    public const string Version = "1.0";
 
-    // Fields (static first, by visibility, then instance; readonly before mutable)
-    public static readonly string DefaultName = "Default";
+    // Fields (static first, private → public, then instance; readonly before mutable)
     private static readonly object Lock = new();
+    public static readonly string DefaultName = "Default";
 
-    public readonly int Id;
     private readonly IService Service;
+    public readonly int Id;
 
     // Properties (static first, by visibility, then instance by visibility)
     public static string GlobalSetting { get; set; }

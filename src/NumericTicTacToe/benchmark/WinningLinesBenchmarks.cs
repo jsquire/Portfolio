@@ -8,7 +8,7 @@ namespace Squire.NumTic.Benchmark;
 ///   These benchmarks measure the performance of FindWinningMove across various game scenarios.
 /// </summary>
 ///
-[SimpleJob(RuntimeMoniker.Net90)]
+[SimpleJob(RuntimeMoniker.Net11_0)]
 [MemoryDiagnoser]
 [CategoriesColumn]
 public class WinningLinesBenchmarks

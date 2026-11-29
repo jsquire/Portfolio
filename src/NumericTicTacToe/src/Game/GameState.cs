@@ -15,7 +15,7 @@ namespace Squire.NumTic;
 public record GameState
 {
     /// <summary>The token that represents an empty board space.</summary>
-    public static readonly byte EmptyBoardSpaceValue = default;
+    public static readonly byte EmptyBoardSpaceValue;
 
     /// <summary>The default tokens per row in a standard 3x3 game of tic-tac-toe.</summary>
     private const int DefaultTokensPerRow = 3;

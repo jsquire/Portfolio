@@ -2,6 +2,8 @@ using System.Text;
 using ModelContextProtocol.Protocol;
 using Squire.NumTic;
 
+namespace Squire.NumTic.Mcp;
+
 /// <summary>
 ///   Renders game state and user interface elements in a markdown format suitable for
 ///   the MCP tool context.
